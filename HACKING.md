@@ -11,7 +11,7 @@ This repo defines grammar for Fennel's forms as extensions. These extend the cor
 ### Why bake forms/macros into the grammar?
 
 There is a reason why some of the forms are baked into the grammar. Say you've only compiled the parser with only the *core* and want to select every condition in an `if`. You are unable to use scripting (say, you're integrating into a text editor) and have to use queries to match it out, so you do something like this:
-```racket
+```query
 (list
   call: (symbol) @_form
   (#eq? @_form "if")
@@ -29,7 +29,7 @@ This seems rather uncomplicated... And after testing it out - it works! *But* th
 ```
 
 Now, your query doesn't match a darn thing! But you don't lose hope, and instead decide to *fix* your query:
-```racket
+```query
 (list
   call: (symbol) @_form
   (#eq? @_form "if")
@@ -54,7 +54,7 @@ However, you now encounter 2 more problems:
 ### What's the solution?
 
 Although, it is bulky, the only option left is to bake the forms into the grammar, making it part of the parsing process. This makes the parser heavier, but it is now extremely easy to query out our desired result:
-```racket
+```query
 (if_form
   (if_pair
     condition: (_) @condition

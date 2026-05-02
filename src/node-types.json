@@ -1872,6 +1872,7 @@
   {
     "type": "comment",
     "named": true,
+    "extra": true,
     "fields": {
       "body": {
         "multiple": false,
@@ -7320,6 +7321,7 @@
   {
     "type": "program",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -8681,6 +8683,10 @@
         "types": [
           {
             "type": "symbol_binding",
+            "named": true
+          },
+          {
+            "type": "table_binding",
             "named": true
           }
         ]

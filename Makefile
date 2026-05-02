@@ -17,18 +17,18 @@ fennel.so: $(OBJ)
 	$(CC) -c $(TSCFLAGS) -o $@ $<
 
 src/parser.c: $(JS_SRC) src/scanner.c
-	npx tree-sitter generate
+	tree-sitter generate
 
 generate: src/parser.c
 
 tree-sitter-fennel.wasm: generate
-	npx tree-sitter build-wasm
+	tree-sitter build-wasm
 
 playground: tree-sitter-fennel.wasm
-	npx tree-sitter playground
+	tree-sitter playground
 
 test: generate
-	npx tree-sitter test
+	tree-sitter test
 
 clean:
 	rm -f fennel.so $(OBJ)

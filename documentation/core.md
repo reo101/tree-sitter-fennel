@@ -14,7 +14,7 @@ This list contains general structure of the nodes represented with queries.
 ## Compounds
 
 - `list` :: list literal `()`
-```racket
+```query
 (list
   open: "("
   call: (_)?
@@ -22,14 +22,14 @@ This list contains general structure of the nodes represented with queries.
   close: ")")
 ```
 - `sequence` :: sequence literal, otherwise known as sequential table `[]`
-```racket
+```query
 (sequence
   open: "["
   item: (_)*
   close: "]")
 ```
 - `table` :: table literal `{}`
-```racket
+```query
 (table
   open: "{"
   item: (table_pair
@@ -41,7 +41,7 @@ This list contains general structure of the nodes represented with queries.
 ## Primitives
 
 - `string` :: either colon string `:abc` or double quote string `"abc"`
-```racket
+```query
 ;; colon string
 (string
   open: ":"
@@ -55,15 +55,15 @@ This list contains general structure of the nodes represented with queries.
   close: "\"")
 ```
 - `number` :: any valid number
-```racket
+```query
 (number)
 ```
 - `nil` :: just `nil`
-```racket
+```query
 (nil)
 ```
 - `boolean` :: either `true` or `false`
-```racket
+```query
 (boolean
   "true")
 
@@ -74,22 +74,22 @@ This list contains general structure of the nodes represented with queries.
 ## Symbols
 
 - `symbol` :: anything that's not explicitly defined in the grammar is a symbol
-```racket
+```query
 (symbol)
 ```
 - `symbol_option` :: a symbol that starts with `&`
-```racket
+```query
 (symbol_option)
 ```
 
 ### Multi-symbols
 
 - `symbol_fragment` :: same as `symbol`, but only used in multi-symbols
-```racket
+```query
 (symbol_fragment)
 ```
 - `multi_symbol` :: a comma separated mush of symbols `a.b.c.d`
-```racket
+```query
 (multi_symbol
   base: (symbol_fragment)
   ("."
@@ -97,7 +97,7 @@ This list contains general structure of the nodes represented with queries.
    member: (symbol_fragment))+)
 ```
 - `multi_symbol_method` :: method call `a.b.c:deeznuts`
-```racket
+```query
 (multi_symbol_method
   base: [
     (symbol_fragment)
@@ -112,25 +112,25 @@ This list contains general structure of the nodes represented with queries.
 All reader macros do is wrap an S-expression, so their structure is identical.
 
 - `hashfn_reader_macro` :: `#expr`
-```racket
+```query
 (hashfn_reader_macro
   macro: "#"
   expression: (_))
 ```
 - `quote_reader_macro` :: `'expr`
-```racket
+```query
 (quote_reader_macro
   macro: "'"
   expression: (_))
 ```
 - `quasi_quote_reader_macro` :: <code>`expr</code>
-```racket
+```query
 (quasi_quote_reader_macro
   macro: "`"
   expression: (_))
 ```
 - `unquote_reader_macro` :: `,expr`
-```racket
+```query
 (unquote_reader_macro
   macro: ","
   expression: (_))
@@ -139,11 +139,11 @@ All reader macros do is wrap an S-expression, so their structure is identical.
 ## Misc
 
 - `shebang` :: matches `#!` if it's the very first parsed node
-```racket
+```query
 (shebang)
 ```
 - `comment` :: a comment `; comment`
-```racket
+```query
 (comment
   colons: ";"
   body: (comment_body))
@@ -152,7 +152,7 @@ All reader macros do is wrap an S-expression, so their structure is identical.
 ## Special cases
 
 - `#` :: `#` is recognized as a reader macro if it's immediately followed by an expression, and a symbol otherwise
-```racket
+```query
 ;; #hello
 (reader_macro
   macro: "#"

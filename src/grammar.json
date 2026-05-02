@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "fennel",
   "word": "symbol",
   "rules": {
@@ -556,8 +557,17 @@
                 "type": "FIELD",
                 "name": "value",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "_symbol_binding"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_symbol_binding"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "table_binding"
+                    }
+                  ]
                 }
               },
               {
@@ -4111,5 +4121,6 @@
     "_boolean_binding",
     "_nil_binding"
   ],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
