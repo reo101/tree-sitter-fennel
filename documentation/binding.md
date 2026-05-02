@@ -16,21 +16,21 @@ The binding syntax items are just slightly more restricted/specialized ones that
 ## Compounds
 
 - `list_binding` :: list binding `()`
-```racket
+```query
 (list_binding
   open: "("
   item: (_)*
   close: ")")
 ```
 - `rest_binding` :: a rest binding `[& rest]`
-```racket
+```query
 (rest_binding
   ; lhs is always "&"
   lhs: (symbol_option)
   rhs: (_))
 ```
 - `sequence_binding` :: sequence binding `[]`
-```racket
+```query
 (sequence_binding
   open: "["
   item: (_)*
@@ -39,7 +39,7 @@ The binding syntax items are just slightly more restricted/specialized ones that
   close: "]")
 ```
 - `table_binding` :: table binding `{}`
-```racket
+```query
 (table_binding
   open: "{"
   item: (table_binding_pair
@@ -51,14 +51,14 @@ The binding syntax items are just slightly more restricted/specialized ones that
 ## Symbols
 
 - `symbol_binding` :: an aliased `symbol`
-```racket
+```query
 (symbol_binding)
 ```
 
 ## Primitives
 
 - `string_binding` :: an aliased `string`
-```racket
+```query
 ;; colon string binding
 (string_binding
   open: ":"
@@ -72,11 +72,11 @@ The binding syntax items are just slightly more restricted/specialized ones that
   close: "\"")
 ```
 - `number_binding` :: an aliased `number`
-```racket
+```query
 (number_binding)
 ```
 - `boolean_binding` :: an aliased `boolean`
-```racket
+```query
 (boolean_binding
   "true")
 
@@ -84,14 +84,14 @@ The binding syntax items are just slightly more restricted/specialized ones that
   "false")
 ```
 - `nil_binding` :: an aliased `nil`
-```racket
+```query
 (nil_binding)
 ```
 
 ## Misc
 
 - `binding_pair` :: a pair of `binding => value`, mainly used by forms
-```racket
+```query
 ;; NOTE: `lhs` is any binding node, while `rhs` is any non-binding node
 (binding_pair
   lhs: (_)

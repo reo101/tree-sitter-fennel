@@ -20,7 +20,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
 ## Symply Scoped forms
 
 - `local`/`var`/`global` :: simple variable definition
-```racket
+```query
 ([
   local_form
   var_form
@@ -32,7 +32,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
     rhs: (_)))
 ```
 - `set` :: variable mutation
-```racket
+```query
 (set_form
   call: (symbol)
   (binding_pair
@@ -43,38 +43,38 @@ So `lambda` becomes `lambda_form` in the parse tree.
     rhs: (_)))
 ```
 - `let_vars` :: variables portion of the `let` form
-```racket
+```query
 (let_vars
   (binding_pair)*)
 ```
 - `let` :: let form
-```racket
+```query
 (let_form
   call: (symbol)
   vars: (let_vars)
   item: (_)*)
 ```
 - `import_macros` :: `import-macros` form
-```racket
+```query
 (import_macros_form
   call: (symbol)
   imports: (_binding)
   module: (_))
 ```
 - `hashfn` :: `hashfn` form
-```racket
+```query
 (hashfn_form
   call: (symbol)
   item: (_))
 ```
 - `quote` :: `quote` form
-```racket
+```query
 (quote_form
   call: (symbol)
   item: (_))
 ```
 - `unquote` :: `unquote` form
-```racket
+```query
 (unquote_form
   call: (symbol)
   item: (_))
@@ -83,7 +83,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
 ## Function-like forms
 
 - `sequence_arguments` :: an arguments portion `[arg1 arg2 ...]`
-```racket
+```query
 (sequence_arguments
   item: (_binding)*
   item: [
@@ -93,7 +93,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
   ])
 ```
 - `docstring` :: aliased `string`
-```racket
+```query
 ;; colon docstring
 (docstring
   open: ":"
@@ -107,7 +107,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
   close: "\"")
 ```
 - `table_metadata_pair` :: metadata table pair
-```racket
+```query
 ;; generic metadata pair
 (table_metadata_pair
   key: (_)
@@ -128,12 +128,12 @@ So `lambda` becomes `lambda_form` in the parse tree.
   value: (sequence_arguments))
 ```
 - `table_metadata` :: table metadata
-```racket
+```query
 (table_metadata
   item: (table_metadata_pair)*)
 ```
 - `fn`/`lambda`/`macro` :: function-like forms
-```racket
+```query
 ([
   fn_form
   lambda_form
@@ -155,13 +155,13 @@ So `lambda` becomes `lambda_form` in the parse tree.
 ### `case`/`match`
 
 - `case_guard_or_special` :: the `(or)` special used in `(where)` specials inside `case` expressions
-```racket
+```query
 (case_guard_or_special
   call: (symbol)
   item: (_binding)*)
 ```
 - `case_guard` :: the `(where)` special inside `case` expressions
-```racket
+```query
 (case_guard
   call: (symbol)
   item: [
@@ -171,7 +171,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
   guard: (_)*)
 ```
 - `case_pair` :: a pair in `case` expressions
-```racket
+```query
 (case_pair
   lhs: [
     (case_guard)
@@ -180,7 +180,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
   rhs: (_))
 ```
 - `case`/`match` :: `case`/`match` form
-```racket
+```query
 ([
   case_form
   match_form
@@ -193,12 +193,12 @@ So `lambda` becomes `lambda_form` in the parse tree.
 ### `case-try`/`match-try`
 
 - `case_catch` :: `(catch)` case in `case-try`/`match-try`
-```racket
+```query
 (case_catch
   (case_pair)*)
 ```
 - `case_try`/`match_try` :: `case-try`/`match-try` form
-```racket
+```query
 ([
   case_try
   match_try
@@ -212,13 +212,13 @@ So `lambda` becomes `lambda_form` in the parse tree.
 ### `if`
 
 - `if_pair` :: `condition => expression` pair
-```racket
+```query
 (if_pair
   condition: (_)
   expression: (_))
 ```
 - `if` :: `if` form
-```racket
+```query
 (if_form
   (if_pair)*
   else: (_))
@@ -230,13 +230,13 @@ So `lambda` becomes `lambda_form` in the parse tree.
 > Some iterator forms support legacy colon option syntax `:option value`. It was replaced with the new syntax `&option value`, however the old syntax is still parsed and supported, it just parses `:until`/`:into` as `(symbol_option)`.
 
 - `iter_option` :: `&option value` inside `(iter_body)`
-```racket
+```query
 (iter_option
   option: (symbol_option)
   value: (_))
 ```
 - Regular iterators
-```racket
+```query
 ([
   each
   collect
@@ -250,7 +250,7 @@ So `lambda` becomes `lambda_form` in the parse tree.
   item: (_)*)
 ```
 - For iterators
-```racket
+```query
 ([
   for
   fcollect
